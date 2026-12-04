@@ -26,13 +26,38 @@ E:\Images_Triee\
 
 ## Installation
 
-- [Python 3.9+](https://www.python.org/downloads/) (cocher « Add to PATH » sous Windows), puis :
+1. Installez [Python 3.9+](https://www.python.org/downloads/) (cocher « Add to PATH » sous Windows), puis dans une invite de commandes :
 
 ```
 pip install pillow numpy
 ```
 
-## Utilisation
+2. Placez l'application où vous voulez, par exemple `D:\Tri-Photos` :
+
+```
+git clone https://github.com/Phil29360/Tri-Photos.git D:\Tri-Photos
+```
+
+Le travail de tri, lui, s'effectue sur le disque des photos (par ex. `E:`) — l'emplacement de l'application n'a aucune importance.
+
+## Utilisation simplifiée (lanceurs Windows)
+
+Double-cliquez simplement sur les fichiers `.bat` situés dans `D:\Tri-Photos`, dans l'ordre :
+
+| Lanceur | Rôle |
+|---|---|
+| `1-simulation.bat` | Rapport complet sans rien modifier : doublons trouvés, classement prévu |
+| `2-trier-en-copie.bat` | Premier vrai passage : copie les photos triées vers `E:\Images_Triee`, originaux intacts |
+| `3-trier-definitif.bat` | Passage final : déplace les photos (après vérification de l'étape 2) |
+
+Dans chaque `.bat`, la section `CONFIGURATION` en tête de fichier permet de changer le dossier source (`E:\Images`) et la destination si nécessaire :
+
+```bat
+set SOURCE=E:\Images
+set DEST=E:\Images_Triee
+```
+
+## Utilisation en ligne de commande
 
 ```
 :: 1. Simulation — ne touche à rien, montre ce qui sera fait
@@ -61,4 +86,4 @@ Options :
 - Dans chaque groupe de doublons, la copie conservée est de préférence celle dont le nom ne ressemble pas à une copie (`(copie)`, `copy`…) et au chemin le plus court ; le choix est affiché.
 - Photos sans date EXIF (scans, exports de messagerie) : repli sur la date de modification du fichier, parfois approximative.
 - Photos sans GPS : classées par date uniquement.
-- Formats gérés : jpg, jpeg, png, gif, bmp, webp, tif, tiff, jfif.
+- Formats gérés : jpg, jpeg, png (ainsi que gif, bmp, webp, tif, tiff, jfif).
