@@ -19,7 +19,7 @@ echo  classement par date et lieu. Aucune modification du disque.
 echo.
 pause
 
-python "%~dp0organise_photos.py" "%SOURCE%" "%DEST%" --lieux
+python "%~dp0organise_photos.py" "%SOURCE%" "%DEST%" --lieux --dossiers-originaux
 
 echo.
 echo  Simulation terminee. Consultez la liste ci-dessus.

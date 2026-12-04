@@ -218,16 +218,22 @@ def quasi_doublons(fichiers, seuil, log):
 
 # -------------------------------------------------------------------- classement
 
-def chemin_cible(photo: Path, dest: Path, geocoder, mode_lieux: bool):
+def nom_propre(texte: str):
+    nom = "".join(c if c.isalnum() or c in "-_ " else "" for c in texte).strip().replace(" ", "-")
+    return nom or None
+
+
+def chemin_cible(photo: Path, dest: Path, geocoder, mode_lieux: bool, dossier_source: str = ""):
     date = exif_date(photo)
     if date is None:
         st = photo.stat()
         date = datetime.fromtimestamp(st.st_mtime)
     nom_dossier = date.strftime("%Y-%m-%d")
-    if mode_lieux:
-        lieu = geocoder.lieu(exif_gps(photo))
-        if lieu:
-            nom_dossier += "_" + lieu
+    lieu = geocoder.lieu(exif_gps(photo)) if mode_lieux else None
+    if lieu is None and dossier_source:
+        lieu = nom_propre(dossier_source)
+    if lieu:
+        nom_dossier += "_" + lieu
     return dest / date.strftime("%Y") / nom_dossier
 
 
@@ -250,6 +256,8 @@ def main():
     ap.add_argument("destination", type=Path, help=r"ex : E:\Images_Triee")
     ap.add_argument("--apply", action="store_true", help="exécuter réellement (sinon simple rapport)")
     ap.add_argument("--lieux", action="store_true", help="classement par lieu (GPS + OpenStreetMap)")
+    ap.add_argument("--dossiers-originaux", action="store_true",
+                    help="sans lieu GPS, utilise le nom du dossier d'origine (ex : Bretagne)")
     ap.add_argument("--quasi-doublons", action="store_true", help="détection de photos similaires (lent)")
     ap.add_argument("--seuil", type=int, default=6, help="tolérance quasi-doublons (0-16, défaut 6)")
     ap.add_argument("--copier", action="store_true", help="copier au lieu de déplacer vers la destination triée")
@@ -295,14 +303,16 @@ def main():
         log(f"\n{deplaces} doublons déplacés vers {doublons_dir}")
     log("NB : les doublons ne sont PAS supprimés ; videz _doublons après vérification.")
 
-    log(f"\n=== PHASE 2 : CLASSEMENT PAR DATE{' / LIEU' if args.lieux else ''} ===")
+    log(f"\n=== PHASE 2 : CLASSEMENT PAR DATE{' / LIEU' if args.lieux else ''}"
+        f"{' + DOSSIERS ORIGINAUX' if args.dossiers_originaux else ''} ===")
     restants = [p for p in collecter(src, doublons_dir) if p not in dupes]
     geocoder = Geocoder(dst / "_cache_geocode.json", actif=args.lieux)
 
     n_ok, n_err = 0, 0
     for i, p in enumerate(restants, 1):
         try:
-            cible = chemin_cible(p, dst, geocoder, args.lieux)
+            dossier_source = "" if p.parent == src else p.parent.name
+            cible = chemin_cible(p, dst, geocoder, args.lieux, dossier_source)
             final = nom_unique(cible / p.name)
             log(f"{p.name}  ->  {final.relative_to(dst)}")
             if args.apply:

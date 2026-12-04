@@ -12,6 +12,7 @@ Script Python pour **dédoublonner** et **classer** une grande bibliothèque de 
 2. **Phase 2 — Classement**
    - Chaque photo est rangée dans `DESTINATION\AAAA\AAAA-MM-JJ\` à partir de la date EXIF (`DateTimeOriginal`), sinon de la date de modification du fichier.
    - Option `--lieux` : les photos géolocalisées (GPS EXIF) sont nommées par ville/pays via le géocodage inversé [OpenStreetMap/Nominatim](https://nominatim.org/) (cache local, 1 requête/s max, aucune photo n'est envoyée — uniquement les coordonnées).
+   - Option `--dossiers-originaux` : si la photo n'a pas de GPS, le nom de son dossier d'origine sert de lieu (ex : dossier `Bretagne` → `2023-08-10_Bretagne`). Le lieu GPS reste prioritaire. Activée par défaut dans les lanceurs `.bat`.
 
 Résultat type :
 
@@ -78,6 +79,7 @@ Options :
 | `--apply` | Exécute réellement (sans elle : simple rapport, rien n'est modifié) |
 | `--copier` | Copie au lieu de déplacer vers la destination triée |
 | `--lieux` | Classement par lieu (GPS EXIF + OpenStreetMap) |
+| `--dossiers-originaux` | Sans lieu GPS, utilise le nom du dossier d'origine comme suffixe (ex : `2023-08-10_Bretagne`) |
 | `--quasi-doublons` | Détection des photos similaires (plus lent) |
 | `--seuil N` | Tolérance des quasi-doublons (0–16, défaut 6) |
 

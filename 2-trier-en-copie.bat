@@ -21,7 +21,7 @@ echo.
 choice /C ON /M "Continuer [O]ui ou [N]on"
 if errorlevel 2 goto :fin
 
-python "%~dp0organise_photos.py" "%SOURCE%" "%DEST%" --copier --apply --lieux
+python "%~dp0organise_photos.py" "%SOURCE%" "%DEST%" --copier --apply --lieux --dossiers-originaux
 
 echo.
 echo  Termine. Verifiez le contenu de %DEST%
