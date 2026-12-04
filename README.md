@@ -46,6 +46,7 @@ Double-cliquez simplement sur les fichiers `.bat` situés dans `D:\Tri-Photos`, 
 
 | Lanceur | Rôle |
 |---|---|
+| `0-installer-dependances.bat` | Installe pillow et numpy (utilise `python -m pip`, contourne le blocage de `pip.exe`) |
 | `1-simulation.bat` | Rapport complet sans rien modifier : doublons trouvés, classement prévu |
 | `2-trier-en-copie.bat` | Premier vrai passage : copie les photos triées vers `E:\Images_Triee`, originaux intacts |
 | `3-trier-definitif.bat` | Passage final : déplace les photos (après vérification de l'étape 2) |
